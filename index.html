@@ -1,0 +1,119 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Typing Speed Test</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app__header">
+      <div class="title-wrap">
+        <h1>Typing Speed Test</h1>
+        <p>Simple, fast, and focused — warm up your fingers.</p>
+      </div>
+      <div class="toggle">
+        <span>Theme</span>
+        <label class="switch">
+          <input type="checkbox" id="themeToggle" aria-label="Toggle theme" />
+          <span class="slider"></span>
+        </label>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="controls">
+        <div class="control">
+          <label for="difficulty">Difficulty</label>
+          <select id="difficulty">
+            <option value="easy">Easy</option>
+            <option value="medium" selected>Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+        </div>
+        <div class="control">
+          <label for="timeMode">Time Mode</label>
+          <select id="timeMode">
+            <option value="15">15s</option>
+            <option value="30" selected>30s</option>
+            <option value="60">60s</option>
+            <option value="0">∞</option>
+          </select>
+        </div>
+        <div class="control">
+          <label for="wordMode">Word-by-word</label>
+          <label class="switch small">
+            <input type="checkbox" id="wordMode" />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="control">
+          <label for="countdownToggle">Countdown</label>
+          <label class="switch small">
+            <input type="checkbox" id="countdownToggle" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="progress">
+        <div class="progress__bar" id="progressBar"></div>
+      </div>
+
+      <div class="sentence" id="sentence"></div>
+
+      <div class="input-wrap">
+        <input
+          id="typingInput"
+          type="text"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="Start typing here..."
+          aria-label="Typing input"
+        />
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <span class="stat__label">Time</span>
+          <span class="stat__value" id="timer">0.0s</span>
+        </div>
+        <div class="stat">
+          <span class="stat__label">WPM</span>
+          <span class="stat__value" id="wpm">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat__label">Accuracy</span>
+          <span class="stat__value" id="accuracy">100%</span>
+        </div>
+        <div class="stat">
+          <span class="stat__label">Best</span>
+          <span class="stat__value" id="bestWpm">—</span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="startBtn" class="btn btn--ghost">Start</button>
+        <button id="restartBtn" class="btn">Restart</button>
+      </div>
+
+      <div class="final" id="finalStats" aria-live="polite"></div>
+      <div class="countdown" id="countdown" aria-live="polite"></div>
+    </section>
+
+    <section class="card history">
+      <div class="history__header">
+        <h2>Session History</h2>
+        <span class="muted">Last 10 runs</span>
+      </div>
+      <canvas id="historyChart" height="180" aria-label="WPM history chart"></canvas>
+      <div id="historyList" class="history__list"></div>
+    </section>
+  </div>
+
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <script src="script.js"></script>
+</body>
+</html>
